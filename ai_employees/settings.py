@@ -74,8 +74,12 @@ WSGI_APPLICATION = 'ai_employees.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'ai_employee_db',
+        'USER': 'root',
+        'PASSWORD': 'ErShubham4u@.',
+        'HOST': 'localhost',
+        'PORT': '3306',
     }
 }
 
