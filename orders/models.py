@@ -33,4 +33,16 @@ class Order(models.Model):
         return f"Order #{self.id} - {self.product_name} ({self.status})"
 
 class RefundRequest(models.Model):
-    pass
+    STATUS_CHOICES = [
+        ("pending", "Pending"),
+        ("approved", "Approved"),
+        ("denied", "Denied"),
+    ]
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="refund_requests")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="refund_requests")
+    reason = models.TextField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending') # get_status_display()
+    created_at = models.DateTimeField()
+
+    def __str__(self):
+        return f"Refund for Order #{self.order.id} - {self.status}"
