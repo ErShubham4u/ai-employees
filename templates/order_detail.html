@@ -201,6 +201,30 @@
         background: #2d2d4e;
         color: #fff;
       }
+
+      #chat-box {
+        height: 500px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .agent-message {
+        background: #f3f4f6;
+        border-radius: 0 10px 10px 10px;
+        white-space: pre-line;
+      }
+
+      .customer-message {
+        background-color: #1a1a2e;
+        color: #fff;
+        border-radius: 10px 0 10px 10px;
+        margin-left: auto;
+      }
     </style>
   </head>
   <body>
@@ -334,5 +358,40 @@
         </div>
       </div>
     </div>
+
+    <script>
+      function appendMessage(text, type) {
+        const messages = document.getElementById("chat-messages");
+        const div = document.createElement("div");
+        div.classList.add(
+          type === "customer" ? "customer-message" : "agent-message",
+        );
+        div.classList.add("p-2", "px-3");
+        div.style.fontSize = "13px";
+        div.style.maxWidth = "85%";
+        div.innerText = text;
+
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("chat-input");
+        const message = input.value.trim();
+
+        // don't send empty message
+        if (!message) return;
+
+        appendMessage(message, "customer");
+        input.value = "";
+      }
+
+      // send message on Enter key
+      document
+        .getElementById("chat-input")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter") sendMessage();
+        });
+    </script>
   </body>
 </html>
